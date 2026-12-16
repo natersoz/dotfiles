@@ -134,6 +134,15 @@
         "when": "editorFocus"
     },
 
+    // Opt-Shift-Cmd-C copies the active file's path relative to the
+    // workspace. VS Code gives editors the two-key Cmd-K Opt-Shift-Cmd-C
+    // instead, which the Cmd-K binding above blocks while typing.
+    {
+        "key": "shift+alt+cmd+c",
+        "command": "copyRelativeFilePath",
+        "when": "editorFocus"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.

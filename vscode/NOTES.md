@@ -237,3 +237,15 @@ git clone <this repo> ~/src/dotfiles
 - VS Code uses Cmd-R only outside editors: in the terminal (run a
   recent command), in its browser view (reload) and to reload the
   window in developer builds. Those keep it. No extension uses it.
+
+### 2026-12-16: Opt-Shift-Cmd-C copies the relative path in editors
+
+- VS Code binds Copy Relative Path (copyRelativeFilePath) to
+  Opt-Shift-Cmd-C only when an editor does not have focus; in editors
+  its key is the two-key Cmd-K Opt-Shift-Cmd-C, which the Cmd-K
+  binding blocks while typing. So the key did nothing in an editor.
+- keybindings.json: Opt-Shift-Cmd-C runs copyRelativeFilePath while an
+  editor has focus, copying the active file's path relative to the
+  workspace folder.
+- Copy Path (absolute, Opt-Cmd-C) has the same split: in editors it is
+  Cmd-K Opt-Cmd-C. Not changed.
