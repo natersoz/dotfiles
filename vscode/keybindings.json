@@ -143,6 +143,16 @@
         "when": "editorFocus"
     },
 
+    // Opt-Cmd-C copies the active file's absolute path, for the same
+    // reason. In editors VS Code also uses Opt-Cmd-C to toggle Find's
+    // case sensitivity; limiting this to editorTextFocus keeps that
+    // working while typing in the Find box.
+    {
+        "key": "alt+cmd+c",
+        "command": "copyFilePath",
+        "when": "editorTextFocus"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.

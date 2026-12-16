@@ -248,4 +248,15 @@ git clone <this repo> ~/src/dotfiles
   editor has focus, copying the active file's path relative to the
   workspace folder.
 - Copy Path (absolute, Opt-Cmd-C) has the same split: in editors it is
-  Cmd-K Opt-Cmd-C. Not changed.
+  Cmd-K Opt-Cmd-C. Fixed in the next entry.
+
+### 2026-12-16: Opt-Cmd-C copies the absolute path in editors
+
+- Copy Path (copyFilePath) has the same split as Copy Relative Path:
+  Opt-Cmd-C outside editors, Cmd-K Opt-Cmd-C in them.
+- In editors VS Code also binds Opt-Cmd-C to Toggle Find Case
+  Sensitive (when editorFocus, which includes the Find box).
+- keybindings.json: Opt-Cmd-C runs copyFilePath when editorTextFocus,
+  that is with the cursor in the text. In the Find box (editorFocus
+  but not editorTextFocus) Opt-Cmd-C still toggles case sensitivity;
+  from the text, use the Find box's Aa button or click into the box.
