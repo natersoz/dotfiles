@@ -100,6 +100,31 @@
         "when": "!terminalFocus"
     },
 
+    // Opt-arrows move the cursor to the editor pane in that direction;
+    // nothing happens if there is none. In editors this replaces Move
+    // Line Up/Down (Opt-Up/Down) and word left/right (Opt-Left/Right;
+    // Ctrl-Left/Right still move by word).
+    {
+        "key": "alt+up",
+        "command": "workbench.action.focusAboveGroup",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "alt+down",
+        "command": "workbench.action.focusBelowGroup",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "alt+left",
+        "command": "workbench.action.focusLeftGroup",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "alt+right",
+        "command": "workbench.action.focusRightGroup",
+        "when": "editorTextFocus"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.
@@ -176,16 +201,6 @@
         "key": "pagedown",
         "command": "cursorPageDownSelect",
         "when": "editorTextFocus && selectionAnchorSet && !suggestWidgetVisible"
-    },
-    {
-        "key": "alt+left",
-        "command": "cursorWordLeftSelect",
-        "when": "editorTextFocus && selectionAnchorSet"
-    },
-    {
-        "key": "alt+right",
-        "command": "cursorWordEndRightSelect",
-        "when": "editorTextFocus && selectionAnchorSet"
     },
     {
         "key": "ctrl+left",

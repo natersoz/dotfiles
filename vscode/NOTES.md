@@ -175,3 +175,20 @@ git clone <this repo> ~/src/dotfiles
   pane to the right. Pairs with Ctrl-H, which splits top and bottom.
 - VS Code and the installed extensions do not use Ctrl-V. The terminal
   keeps it, since shells use Ctrl-V to type the next key literally.
+
+### 2026-12-16: Opt-arrows move between editor panes
+
+- keybindings.json: Opt-Up/Down/Left/Right run
+  workbench.action.focusAbove/Below/Left/RightGroup while typing in an
+  editor: the cursor moves to the pane in that direction (from Ctrl-H
+  and Ctrl-V splits). With no pane there, nothing happens.
+- Cost, in editors only:
+  - Opt-Up/Down were Move Line Up/Down (editor.action.moveLinesUp/
+    DownAction); gone from the keyboard.
+  - Opt-Left/Right were word left/right; Ctrl-Left/Right still do that.
+  - Opt-Left/Right no longer select by word while a Ctrl-M mark is set;
+    those two entries were removed from the mark block so the keys
+    always move between panes. Ctrl-Left/Right still select by word
+    there.
+- Outside editors, Opt-arrows keep their other uses (Find history,
+  lists, word moves in the terminal).
