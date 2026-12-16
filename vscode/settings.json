@@ -49,6 +49,9 @@
     // window; hide the Restricted Mode banner there. Restricted Mode
     // itself still applies.
     "security.workspace.trust.banner": "never",
+    // No Copilot or Chat, and none of their prompts to sign in to
+    // GitHub. Git uses SSH keys and needs no sign-in.
+    "chat.disableAIFeatures": true,
 
     // ---- Git ----------------------------------------------------------
     "git.autofetch": false,

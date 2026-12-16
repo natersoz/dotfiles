@@ -320,3 +320,15 @@ To look at a clean VS Code without touching the real one:
   runtime here, and VS Code started from the Dock does not have
   /opt/homebrew/bin in its PATH, so plain "java" and "dot" fail.
 - Checked: that Java, jar and dot render nrf's ble_gap.puml to SVG.
+
+### 2026-12-16: turn off Copilot and Chat
+
+- VS Code kept asking to sign in to GitHub, for Copilot and the Chat
+  view. Nothing here needs that sign-in: the git remotes are SSH
+  (git@github.com:...) and use SSH keys, and this repo does the job
+  of Settings Sync.
+- settings.json: "chat.disableAIFeatures": true, which turns off
+  Copilot and the Chat features and their sign-in prompts.
+- If a badge on the Accounts icon (bottom of the activity bar) still
+  shows, right-click the activity bar and untick Accounts. That is
+  window state, not a setting, so this repo does not carry it.
