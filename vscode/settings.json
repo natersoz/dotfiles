@@ -45,6 +45,10 @@
     // ---- Privacy and trust --------------------------------------------
     "telemetry.telemetryLevel": "off",
     "security.workspace.trust.untrustedFiles": "open",
+    // git difftool (~/bin/vsdiff.sh) opens files from $TMPDIR in a new
+    // window; hide the Restricted Mode banner there. Restricted Mode
+    // itself still applies.
+    "security.workspace.trust.banner": "never",
 
     // ---- Git ----------------------------------------------------------
     "git.autofetch": false,

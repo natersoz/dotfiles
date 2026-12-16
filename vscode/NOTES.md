@@ -53,3 +53,14 @@ git clone <this repo> ~/src/dotfiles
 - `/opt/gcc-arm-none-eabi` is a link to
   `/Applications/ArmGNUToolchain/16.2.rel1`, and CMake records the
   resolved path, so `--query-driver` now names both places.
+
+### 2026-12-16: hide the Restricted Mode banner
+
+- `git difftool` runs `~/bin/vsdiff.sh`, which opens a new window with
+  `code --new-window --diff --wait`. Git writes the old side of each file
+  to `$TMPDIR`, outside any trusted folder, so every diff window opened
+  in Restricted Mode with a banner.
+- `security.workspace.trust.banner: never` hides the banner. Restricted
+  Mode still applies; it does not matter for viewing a diff. Trusting
+  `$TMPDIR` or turning workspace trust off would also work, but would
+  trust far more than diffs.
