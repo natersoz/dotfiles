@@ -48,6 +48,16 @@
         "when": "textInputFocus && !editorReadonly"
     },
 
+    // Cmd-D deletes the current line (every line with a cursor or
+    // selection), as Shift-Cmd-K does. This replaces Cmd-D's "Add
+    // Selection to Next Find Match" in editors; that stays in the
+    // Selection menu.
+    {
+        "key": "cmd+d",
+        "command": "editor.action.deleteLines",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.

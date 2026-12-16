@@ -138,3 +138,13 @@ git clone <this repo> ~/src/dotfiles
   are skipped.
 - VS Code binds Ctrl-Opt-R only in the terminal (run recent command),
   so the binding excludes terminalFocus. No installed extension uses it.
+
+### 2026-12-16: Cmd-D deletes the current line
+
+- keybindings.json: Cmd-D runs editor.action.deleteLines (Delete Line,
+  also Shift-Cmd-K) while typing in a writable editor. With several
+  cursors or a selection, every line they touch is deleted.
+- Cost: Cmd-D was "Add Selection to Next Find Match" (select the word,
+  then add the next match as another cursor). It no longer works from
+  the keyboard in editors; it is still in the Selection menu, and can
+  be bound to another key.
