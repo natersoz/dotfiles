@@ -64,7 +64,7 @@
     "clangd.arguments": [
         "--background-index",
         "--header-insertion=never",
-        "--query-driver=/opt/gcc-arm-none-eabi/**/arm-none-eabi-*"
+        "--query-driver=/opt/gcc-arm-none-eabi/**/arm-none-eabi-*,/Applications/ArmGNUToolchain/**/arm-none-eabi-*"
     ],
 
     // ---- CMake Tools --------------------------------------------------

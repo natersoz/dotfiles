@@ -44,3 +44,12 @@ git clone <this repo> ~/src/dotfiles
   clangd finds it.
 - Editor: rulers at 80 and 100, trim trailing whitespace, final newline,
   no format on save, no minimap, no preview tabs, telemetry off.
+
+### 2026-12-15: nrf compile commands
+
+- nrf's CMakeLists.txt and unit_tests/CMakeLists.txt now set
+  CMAKE_EXPORT_COMPILE_COMMANDS, and a `.clangd` file in each points
+  clangd at its `_build/compile_commands.json`.
+- `/opt/gcc-arm-none-eabi` is a link to
+  `/Applications/ArmGNUToolchain/16.2.rel1`, and CMake records the
+  resolved path, so `--query-driver` now names both places.
