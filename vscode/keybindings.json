@@ -24,6 +24,29 @@
         "when": "textInputFocus"
     },
 
+    // Ctrl-Up/Down page up and down, as Page Up/Down do; Shift selects.
+    // macOS "Mission Control" and "Application windows" must be off.
+    {
+        "key": "ctrl+up",
+        "command": "cursorPageUp",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+down",
+        "command": "cursorPageDown",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+shift+up",
+        "command": "cursorPageUpSelect",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+shift+down",
+        "command": "cursorPageDownSelect",
+        "when": "editorTextFocus"
+    },
+
     // Ctrl-Backspace and Ctrl-Delete delete a word left and right, as
     // Option-Backspace and Option-Delete do on macOS. On a keyboard with
     // no forward Delete key, Ctrl-Delete is Fn-Ctrl-Backspace.
@@ -173,6 +196,16 @@
     {
         "key": "cmd+down",
         "command": "cursorBottomSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "ctrl+up",
+        "command": "cursorPageUpSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "ctrl+down",
+        "command": "cursorPageDownSelect",
         "when": "editorTextFocus && selectionAnchorSet"
     }
 ]

@@ -148,3 +148,13 @@ git clone <this repo> ~/src/dotfiles
   then add the next match as another cursor). It no longer works from
   the keyboard in editors; it is still in the Selection menu, and can
   be bound to another key.
+
+### 2026-12-16: Ctrl-Up/Down page up and down
+
+- keybindings.json: Ctrl-Up/Down run cursorPageUp and cursorPageDown in
+  editors; with Shift they select. While a Ctrl-M anchor is set they
+  extend the selection, like the other movement keys.
+- macOS uses Ctrl-Up for Mission Control and Ctrl-Down for application
+  windows; both are off on this Mac (System Settings > Keyboard >
+  Keyboard Shortcuts > Mission Control). On a new Mac, turn them off
+  first. VS Code and the installed extensions do not use these keys.
