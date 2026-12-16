@@ -91,6 +91,15 @@
         "when": "!terminalFocus"
     },
 
+    // Ctrl-V splits the editor side by side: the current file opens
+    // again in a new pane to the right. Not in the terminal, where
+    // shells use Ctrl-V to type the next key literally.
+    {
+        "key": "ctrl+v",
+        "command": "workbench.action.splitEditorRight",
+        "when": "!terminalFocus"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.

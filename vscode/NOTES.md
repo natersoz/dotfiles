@@ -167,3 +167,11 @@ git clone <this repo> ~/src/dotfiles
 - Cost: on macOS, VS Code binds Ctrl-H as a second Backspace
   (deleteLeft) in text fields; that is gone. The terminal keeps Ctrl-H,
   which shells read as Backspace. No installed extension uses Ctrl-H.
+
+### 2026-12-16: Ctrl-V splits the editor side by side
+
+- keybindings.json: Ctrl-V runs workbench.action.splitEditorRight
+  anywhere but the terminal: the current file opens again in a new
+  pane to the right. Pairs with Ctrl-H, which splits top and bottom.
+- VS Code and the installed extensions do not use Ctrl-V. The terminal
+  keeps it, since shells use Ctrl-V to type the next key literally.
