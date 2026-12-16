@@ -81,6 +81,16 @@
         "when": "editorTextFocus && !editorReadonly"
     },
 
+    // Ctrl-H splits the editor top and bottom: the current file opens
+    // again in a new pane below. This replaces Ctrl-H as a second
+    // Backspace in text fields. Not in the terminal, where shells use
+    // Ctrl-H as Backspace.
+    {
+        "key": "ctrl+h",
+        "command": "workbench.action.splitEditorDown",
+        "when": "!terminalFocus"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.

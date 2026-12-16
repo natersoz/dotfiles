@@ -158,3 +158,12 @@ git clone <this repo> ~/src/dotfiles
   windows; both are off on this Mac (System Settings > Keyboard >
   Keyboard Shortcuts > Mission Control). On a new Mac, turn them off
   first. VS Code and the installed extensions do not use these keys.
+
+### 2026-12-16: Ctrl-H splits the editor top and bottom
+
+- keybindings.json: Ctrl-H runs workbench.action.splitEditorDown
+  anywhere but the terminal: the current file opens again in a new
+  pane below, with the cursor there.
+- Cost: on macOS, VS Code binds Ctrl-H as a second Backspace
+  (deleteLeft) in text fields; that is gone. The terminal keeps Ctrl-H,
+  which shells read as Backspace. No installed extension uses Ctrl-H.
