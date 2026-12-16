@@ -81,3 +81,23 @@ git clone <this repo> ~/src/dotfiles
   while an editor has focus. In column mode, Shift-arrows and mouse
   drags select a rectangle; press it again to go back. No installed
   extension binds this key.
+
+### 2026-12-16: Ctrl-M selection mark with a moving highlight
+
+- Built in, no extension. VS Code has a selection anchor
+  (editor.action.setSelectionAnchor, selectFromAnchorToCursor,
+  cancelSelectionAnchor) and a `selectionAnchorSet` context key while
+  one exists. The Select By extension's `selectby.mark` was the other
+  choice, but it shows no highlight until the second press.
+- keybindings.json:
+  - Ctrl-M with no anchor sets one; Ctrl-M with an anchor selects from
+    it to the cursor and drops it.
+  - While the anchor is set, the movement keys (arrows, Home/End,
+    Page Up/Down, Option-, Ctrl- and Cmd-arrows) run their Select
+    variants, so the highlight follows the cursor. Up/Down and the
+    Page keys yield to the completion list when it is open.
+  - Escape drops the anchor and the selection (runCommands).
+  - These entries come last in the file: for the same key, a later
+    entry wins, so they override the Ctrl-Left/Right word bindings.
+- Clicks, Find and Go to Definition move the cursor without extending
+  the highlight; the second Ctrl-M still selects from the anchor.

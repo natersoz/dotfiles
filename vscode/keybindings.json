@@ -29,5 +29,107 @@
         "key": "ctrl+alt+c",
         "command": "editor.action.toggleColumnSelection",
         "when": "editorTextFocus"
+    },
+
+    // Ctrl-M selection mark: the first press drops a selection anchor,
+    // the second selects from the anchor to the cursor. While the anchor
+    // is set, the movement keys extend the selection so the highlight
+    // follows the cursor. Escape drops the anchor and the selection.
+    // These come last so they win over the Ctrl-Left/Right bindings.
+    {
+        "key": "ctrl+m",
+        "command": "editor.action.setSelectionAnchor",
+        "when": "editorTextFocus && !selectionAnchorSet"
+    },
+    {
+        "key": "ctrl+m",
+        "command": "editor.action.selectFromAnchorToCursor",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "escape",
+        "command": "runCommands",
+        "args": { "commands": ["editor.action.cancelSelectionAnchor", "cancelSelection"] },
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "left",
+        "command": "cursorLeftSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "right",
+        "command": "cursorRightSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "up",
+        "command": "cursorUpSelect",
+        "when": "editorTextFocus && selectionAnchorSet && !suggestWidgetVisible"
+    },
+    {
+        "key": "down",
+        "command": "cursorDownSelect",
+        "when": "editorTextFocus && selectionAnchorSet && !suggestWidgetVisible"
+    },
+    {
+        "key": "home",
+        "command": "cursorHomeSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "end",
+        "command": "cursorEndSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "pageup",
+        "command": "cursorPageUpSelect",
+        "when": "editorTextFocus && selectionAnchorSet && !suggestWidgetVisible"
+    },
+    {
+        "key": "pagedown",
+        "command": "cursorPageDownSelect",
+        "when": "editorTextFocus && selectionAnchorSet && !suggestWidgetVisible"
+    },
+    {
+        "key": "alt+left",
+        "command": "cursorWordLeftSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "alt+right",
+        "command": "cursorWordEndRightSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "ctrl+left",
+        "command": "cursorWordLeftSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "ctrl+right",
+        "command": "cursorWordEndRightSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "cmd+left",
+        "command": "cursorHomeSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "cmd+right",
+        "command": "cursorEndSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "cmd+up",
+        "command": "cursorTopSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "cmd+down",
+        "command": "cursorBottomSelect",
+        "when": "editorTextFocus && selectionAnchorSet"
     }
 ]
