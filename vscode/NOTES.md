@@ -192,3 +192,20 @@ git clone <this repo> ~/src/dotfiles
     there.
 - Outside editors, Opt-arrows keep their other uses (Find history,
   lists, word moves in the terminal).
+
+### 2026-12-16: clipboard history (Clipboard Manager)
+
+- VS Code has one clipboard. Installed Clipboard Manager
+  (EdgardMessias.clipboard-manager 1.8.1), listed in extensions.txt.
+  Every copy and cut in VS Code goes onto a history list, newest first;
+  defaults: 100 entries, duplicates moved to the top, kept across
+  restarts, copies from other apps not recorded (onlyWindowFocused).
+- Keys, the extension's own, while typing in a writable editor:
+  - Cmd-Shift-V: Pick and Paste (clipboard-manager.editor.pickAndPaste),
+    a list with preview to choose what to paste.
+  - Cmd-Shift-C: Copy to Clipboard History (copyToHistory), adds the
+    selection to the history only.
+- Cost: extension bindings outrank VS Code's own, so while typing
+  Cmd-Shift-V no longer toggles the Markdown preview in .md files, and
+  Cmd-Shift-C no longer opens macOS Terminal. In the terminal both keys
+  keep their copy and paste.
