@@ -73,5 +73,14 @@
 
     // ---- CMake Tools --------------------------------------------------
     "cmake.configureOnOpen": false,
-    "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json"
+    "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+
+    // ---- PlantUML -----------------------------------------------------
+    // Render locally with Homebrew's Java, PlantUML jar and Graphviz
+    // (brew install plantuml). /usr/bin/java is only Apple's stub, and
+    // VS Code started from the Dock has no /opt/homebrew/bin in PATH.
+    "plantuml.render": "Local",
+    "plantuml.java": "/opt/homebrew/opt/openjdk/bin/java",
+    "plantuml.jar": "/opt/homebrew/opt/plantuml/libexec/plantuml.jar",
+    "plantuml.commandArgs": ["-DGRAPHVIZ_DOT=/opt/homebrew/opt/graphviz/bin/dot"]
 }

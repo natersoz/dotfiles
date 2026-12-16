@@ -273,3 +273,16 @@ git clone <this repo> ~/src/dotfiles
   or folder's path. Only the copy-path commands use these keys there.
 - Elsewhere outside editors (tabs, other views) VS Code's defaults
   still apply: Opt-Cmd-C absolute, Opt-Shift-Cmd-C relative.
+
+### 2026-12-16: PlantUML extension
+
+- extensions.txt: jebbs.plantuml (preview with Opt-D, export to SVG or
+  PNG from the Command Palette). For the .puml diagrams such as
+  nrf's docs/uml.
+- It needs Java, the PlantUML jar and Graphviz; Homebrew's plantuml
+  package brings all three (brew install plantuml).
+- settings.json: render locally, with full paths to Homebrew's Java,
+  jar and dot. /usr/bin/java is only Apple's stub, which finds no Java
+  runtime here, and VS Code started from the Dock does not have
+  /opt/homebrew/bin in its PATH, so plain "java" and "dot" fail.
+- Checked: that Java, jar and dot render nrf's ble_gap.puml to SVG.

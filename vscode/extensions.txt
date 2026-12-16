@@ -10,3 +10,4 @@ llvm-vs-code-extensions.vscode-clangd
 marus25.cortex-debug
 EdgardMessias.clipboard-manager
 alefragnani.Bookmarks
+jebbs.plantuml
