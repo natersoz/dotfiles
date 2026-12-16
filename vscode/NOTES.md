@@ -209,3 +209,21 @@ git clone <this repo> ~/src/dotfiles
   Cmd-Shift-V no longer toggles the Markdown preview in .md files, and
   Cmd-Shift-C no longer opens macOS Terminal. In the terminal both keys
   keep their copy and paste.
+
+### 2026-12-16: bookmarks (Bookmarks)
+
+- VS Code has no bookmarks. Installed Bookmarks (alefragnani.Bookmarks
+  14.2.0), listed in extensions.txt. Bookmarks show in the margin, move
+  with their line as you edit, and are kept per project; the Bookmarks
+  view in the side bar lists them all.
+- Keys, the extension's own, while typing in an editor:
+  - Cmd-Opt-K: toggle a bookmark on the line (bookmarks.toggle).
+  - Cmd-Opt-L / Cmd-Opt-J: next / previous bookmark.
+  - Shift-Opt-L / Shift-Opt-J: extend the selection to the next /
+    previous bookmark; Shift-Opt-K shrinks it.
+  - Labeled bookmarks and lists (bookmarks.toggleLabeled,
+    bookmarks.list, bookmarks.listFromAllFiles) are in the Command
+    Palette, no keys.
+- No clashes: VS Code uses Cmd-Opt-K only in the Keyboard Shortcuts
+  editor and Cmd-Opt-L only in the Find box (Find in Selection); none
+  of these keys is in keybindings.json or another extension.
