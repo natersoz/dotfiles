@@ -1,0 +1,10 @@
+# VS Code extensions, one id per line. install.sh installs any missing.
+# Refresh from the running install with:  code --list-extensions
+ms-vscode.cmake-tools
+ms-vscode.cpp-devtools
+ms-vscode.cpptools
+ms-vscode.cpptools-extension-pack
+ms-vscode.cpptools-themes
+ms-vscode.makefile-tools
+llvm-vs-code-extensions.vscode-clangd
+marus25.cortex-debug

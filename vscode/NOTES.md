@@ -1,0 +1,46 @@
+# VS Code setup notes
+
+A log of what was changed and why, newest last. Git history has the
+exact diffs; this file has the reasons.
+
+## Layout
+
+| File              | Purpose                                            |
+|-------------------|----------------------------------------------------|
+| `settings.json`   | User settings, symlinked into VS Code              |
+| `keybindings.json`| Key bindings, symlinked into VS Code               |
+| `extensions.txt`  | Extension ids that install.sh installs if missing  |
+| `install.sh`      | Links the files and installs extensions            |
+
+VS Code keeps user config in `~/Library/Application Support/Code/User/`.
+Settings edited in the VS Code UI land in the symlinked file, so
+`git diff` here shows them.
+
+## Rebuild on a new Mac
+
+```bash
+git clone <this repo> ~/src/dotfiles
+~/src/dotfiles/vscode/install.sh
+```
+
+## Log
+
+### 2026-12-15: starting point
+
+- Fresh VS Code 1.151.0 (arm64). Its only setting was
+  `security.workspace.trust.untrustedFiles: open`, kept.
+- Already installed: cmake-tools, cpp-devtools, cpptools,
+  cpptools-extension-pack, cpptools-themes, makefile-tools.
+
+### 2026-12-15: first config
+
+- Choices: stock keymap; clangd for C/C++ code intelligence; Cortex-Debug
+  for J-Link/GDB debugging of the nRF52 boards.
+- clangd uses `/usr/bin/clangd` (Apple Command Line Tools). cpptools'
+  IntelliSense is disabled so it does not compete; its debugger stays.
+- `--query-driver` lets clangd ask arm-none-eabi-gcc for its system
+  include paths, so cross-compiled code resolves `<stdint.h>` and friends.
+- CMake Tools copies `compile_commands.json` to the workspace root, where
+  clangd finds it.
+- Editor: rulers at 80 and 100, trim trailing whitespace, final newline,
+  no format on save, no minimap, no preview tabs, telemetry off.
