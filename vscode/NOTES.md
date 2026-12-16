@@ -110,3 +110,21 @@ git clone <this repo> ~/src/dotfiles
   not read-only; no installed extension binds these keys.
 - A Mac keyboard without a forward Delete key sends it as
   Fn-Backspace, so Ctrl-Delete there is Fn-Ctrl-Backspace.
+
+### 2026-12-16: Cmd-K deletes to end of line
+
+- keybindings.json: Cmd-K runs deleteAllRight while a writable text
+  input has focus. VS Code already binds this command to Ctrl-K and
+  Cmd-Delete on macOS; Cmd-K is an extra, by choice.
+- Cost: VS Code uses Cmd-K as the first key of many two-key shortcuts
+  (Cmd-K Cmd-C comment, Cmd-K Cmd-U uncomment, Cmd-K Cmd-0/Cmd-J fold,
+  Cmd-K Cmd-S Keyboard Shortcuts, Cmd-K Cmd-T theme, Cmd-K M language,
+  Cmd-K V Markdown preview). With this binding they no longer work
+  while typing in an editor; they still work from the file list, the
+  terminal and read-only editors. Rebind any that are missed, or remove
+  this entry to get them back.
+- At the end of a line, deleteAllRight deletes the newline and joins
+  the next line (Ctrl-K does the same). Accepted as is. A version that
+  does nothing there (cursorEndSelect, then `paste` with empty text)
+  was written but never tried, and not kept; plain deleteAllRight is
+  simpler.

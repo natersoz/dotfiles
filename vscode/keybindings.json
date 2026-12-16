@@ -38,6 +38,16 @@
         "when": "textInputFocus && !editorReadonly"
     },
 
+    // Cmd-K deletes to the end of the line, like Ctrl-K and Cmd-Delete.
+    // At the end of a line it deletes the newline, joining the next line.
+    // This blocks every Cmd-K two-key shortcut (Cmd-K Cmd-C and so on)
+    // while a text input has focus; they still work from elsewhere.
+    {
+        "key": "cmd+k",
+        "command": "deleteAllRight",
+        "when": "textInputFocus && !editorReadonly"
+    },
+
     // Opt-Ctrl-C toggles column (box) selection mode.
     {
         "key": "ctrl+alt+c",
