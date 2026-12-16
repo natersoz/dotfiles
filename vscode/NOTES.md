@@ -227,3 +227,13 @@ git clone <this repo> ~/src/dotfiles
 - No clashes: VS Code uses Cmd-Opt-K only in the Keyboard Shortcuts
   editor and Cmd-Opt-L only in the Find box (Find in Selection); none
   of these keys is in keybindings.json or another extension.
+
+### 2026-12-16: Cmd-R opens Find/Replace
+
+- keybindings.json: Cmd-R runs editor.action.startFindReplaceAction
+  (the Find box with the Replace field open, also Cmd-Opt-F) while an
+  editor or its Find box has focus. A selection is used as the search
+  text.
+- VS Code uses Cmd-R only outside editors: in the terminal (run a
+  recent command), in its browser view (reload) and to reload the
+  window in developer builds. Those keep it. No extension uses it.

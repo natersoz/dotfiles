@@ -125,6 +125,15 @@
         "when": "editorTextFocus"
     },
 
+    // Cmd-R opens Find/Replace in the current file, as Cmd-Opt-F does.
+    // Only while an editor (or its Find box) has focus: the terminal
+    // and the browser view keep their own Cmd-R.
+    {
+        "key": "cmd+r",
+        "command": "editor.action.startFindReplaceAction",
+        "when": "editorFocus"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.
