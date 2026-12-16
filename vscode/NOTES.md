@@ -64,3 +64,13 @@ git clone <this repo> ~/src/dotfiles
   Mode still applies; it does not matter for viewing a diff. Trusting
   `$TMPDIR` or turning workspace trust off would also work, but would
   trust far more than diffs.
+
+### 2026-12-16: Ctrl-Left/Right move by word
+
+- keybindings.json: Ctrl-Left/Right run cursorWordLeft and
+  cursorWordEndRight, the same commands as Option-Left/Right; with Shift
+  they select. Bound only while a text input has focus, so the
+  terminal keeps its own handling.
+- macOS's own "Move left/right a space" shortcuts use Ctrl-Left/Right;
+  they are off on this Mac (System Settings > Keyboard > Keyboard
+  Shortcuts > Mission Control). On a new Mac, turn them off first.

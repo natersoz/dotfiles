@@ -1,4 +1,26 @@
 // VS Code key bindings: stock keymap, additions only.
 // Symlinked to ~/Library/Application Support/Code/User/keybindings.json.
 [
+    // Ctrl-Left/Right move by word, as Option-Left/Right do on macOS.
+    // Shift selects. macOS "Move left/right a space" must be off.
+    {
+        "key": "ctrl+left",
+        "command": "cursorWordLeft",
+        "when": "textInputFocus"
+    },
+    {
+        "key": "ctrl+right",
+        "command": "cursorWordEndRight",
+        "when": "textInputFocus"
+    },
+    {
+        "key": "ctrl+shift+left",
+        "command": "cursorWordLeftSelect",
+        "when": "textInputFocus"
+    },
+    {
+        "key": "ctrl+shift+right",
+        "command": "cursorWordEndRightSelect",
+        "when": "textInputFocus"
+    }
 ]
