@@ -128,3 +128,13 @@ git clone <this repo> ~/src/dotfiles
   does nothing there (cursorEndSelect, then `paste` with empty text)
   was written but never tried, and not kept; plain deleteAllRight is
   simpler.
+
+### 2026-12-16: Ctrl-Opt-R reverts the file
+
+- keybindings.json: Ctrl-Opt-R runs workbench.action.files.revert
+  (File: Revert File) anywhere but the terminal. VS Code's code calls
+  revert with force set: no prompt, unsaved changes are discarded, and
+  a file with no changes is reloaded from disk anyway. Untitled files
+  are skipped.
+- VS Code binds Ctrl-Opt-R only in the terminal (run recent command),
+  so the binding excludes terminalFocus. No installed extension uses it.

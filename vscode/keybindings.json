@@ -48,6 +48,15 @@
         "when": "textInputFocus && !editorReadonly"
     },
 
+    // Ctrl-Opt-R reverts the active file to what is on disk, without
+    // asking and even when it has no unsaved changes. Untitled files are
+    // left alone. Not in the terminal, which has its own Ctrl-Opt-R.
+    {
+        "key": "ctrl+alt+r",
+        "command": "workbench.action.files.revert",
+        "when": "!terminalFocus"
+    },
+
     // Opt-Ctrl-C toggles column (box) selection mode.
     {
         "key": "ctrl+alt+c",
