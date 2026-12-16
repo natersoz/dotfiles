@@ -24,6 +24,20 @@
         "when": "textInputFocus"
     },
 
+    // Ctrl-Backspace and Ctrl-Delete delete a word left and right, as
+    // Option-Backspace and Option-Delete do on macOS. On a keyboard with
+    // no forward Delete key, Ctrl-Delete is Fn-Ctrl-Backspace.
+    {
+        "key": "ctrl+backspace",
+        "command": "deleteWordLeft",
+        "when": "textInputFocus && !editorReadonly"
+    },
+    {
+        "key": "ctrl+delete",
+        "command": "deleteWordRight",
+        "when": "textInputFocus && !editorReadonly"
+    },
+
     // Opt-Ctrl-C toggles column (box) selection mode.
     {
         "key": "ctrl+alt+c",

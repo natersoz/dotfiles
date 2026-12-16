@@ -101,3 +101,12 @@ git clone <this repo> ~/src/dotfiles
     entry wins, so they override the Ctrl-Left/Right word bindings.
 - Clicks, Find and Go to Definition move the cursor without extending
   the highlight; the second Ctrl-M still selects from the anchor.
+
+### 2026-12-16: Ctrl-Backspace and Ctrl-Delete delete by word
+
+- keybindings.json: Ctrl-Backspace runs deleteWordLeft and Ctrl-Delete
+  runs deleteWordRight, the commands Option-Backspace and Option-Delete
+  run on macOS. Bound while a text input has focus and the editor is
+  not read-only; no installed extension binds these keys.
+- A Mac keyboard without a forward Delete key sends it as
+  Fn-Backspace, so Ctrl-Delete there is Fn-Ctrl-Backspace.
