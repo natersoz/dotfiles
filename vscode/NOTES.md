@@ -260,3 +260,16 @@ git clone <this repo> ~/src/dotfiles
   that is with the cursor in the text. In the Find box (editorFocus
   but not editorTextFocus) Opt-Cmd-C still toggles case sensitivity;
   from the text, use the Find box's Aa button or click into the box.
+
+### 2026-12-16: swap the copy-path keys in editors
+
+- The relative path is the one used most, and adding Shift is awkward,
+  so in editors the two keys are swapped from VS Code's defaults:
+  - Opt-Cmd-C: copyRelativeFilePath, when editorTextFocus (the Find
+    box keeps Opt-Cmd-C for case sensitivity, as before).
+  - Opt-Shift-Cmd-C: copyFilePath (absolute), when editorFocus.
+- The Explorer gets the same swap (when filesExplorerFocus &&
+  !inputFocus, so not while renaming); it copies the selected file's
+  or folder's path. Only the copy-path commands use these keys there.
+- Elsewhere outside editors (tabs, other views) VS Code's defaults
+  still apply: Opt-Cmd-C absolute, Opt-Shift-Cmd-C relative.

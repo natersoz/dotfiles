@@ -134,23 +134,36 @@
         "when": "editorFocus"
     },
 
-    // Opt-Shift-Cmd-C copies the active file's path relative to the
-    // workspace. VS Code gives editors the two-key Cmd-K Opt-Shift-Cmd-C
-    // instead, which the Cmd-K binding above blocks while typing.
+    // In editors, Opt-Cmd-C copies the active file's path relative to
+    // the workspace, and Opt-Shift-Cmd-C its absolute path: the reverse
+    // of VS Code's keys, since the relative path is the one used most.
+    // VS Code gives editors only two-key Cmd-K chords for these, which
+    // the Cmd-K binding above blocks while typing. VS Code also uses
+    // Opt-Cmd-C in editors to toggle Find's case sensitivity; limiting
+    // it to editorTextFocus keeps that working while typing in the Find
+    // box.
+    {
+        "key": "alt+cmd+c",
+        "command": "copyRelativeFilePath",
+        "when": "editorTextFocus"
+    },
     {
         "key": "shift+alt+cmd+c",
-        "command": "copyRelativeFilePath",
+        "command": "copyFilePath",
         "when": "editorFocus"
     },
 
-    // Opt-Cmd-C copies the active file's absolute path, for the same
-    // reason. In editors VS Code also uses Opt-Cmd-C to toggle Find's
-    // case sensitivity; limiting this to editorTextFocus keeps that
-    // working while typing in the Find box.
+    // The same swap in the Explorer, for the selected file or folder
+    // (not while renaming, when its input box has focus).
     {
         "key": "alt+cmd+c",
+        "command": "copyRelativeFilePath",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "shift+alt+cmd+c",
         "command": "copyFilePath",
-        "when": "editorTextFocus"
+        "when": "filesExplorerFocus && !inputFocus"
     },
 
     // Ctrl-Opt-R reverts the active file to what is on disk, without
