@@ -22,5 +22,12 @@
         "key": "ctrl+shift+right",
         "command": "cursorWordEndRightSelect",
         "when": "textInputFocus"
+    },
+
+    // Opt-Ctrl-C toggles column (box) selection mode.
+    {
+        "key": "ctrl+alt+c",
+        "command": "editor.action.toggleColumnSelection",
+        "when": "editorTextFocus"
     }
 ]

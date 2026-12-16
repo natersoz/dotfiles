@@ -74,3 +74,10 @@ git clone <this repo> ~/src/dotfiles
 - macOS's own "Move left/right a space" shortcuts use Ctrl-Left/Right;
   they are off on this Mac (System Settings > Keyboard > Keyboard
   Shortcuts > Mission Control). On a new Mac, turn them off first.
+
+### 2026-12-16: Opt-Ctrl-C toggles column selection
+
+- keybindings.json: Opt-Ctrl-C runs editor.action.toggleColumnSelection
+  while an editor has focus. In column mode, Shift-arrows and mouse
+  drags select a rectangle; press it again to go back. No installed
+  extension binds this key.
