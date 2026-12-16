@@ -23,6 +23,40 @@ git clone <this repo> ~/src/dotfiles
 ~/src/dotfiles/vscode/install.sh
 ```
 
+## Reset to a clean install
+
+VS Code keeps all its state in two folders:
+
+| Folder                                 | Holds                                   |
+|----------------------------------------|-----------------------------------------|
+| `~/Library/Application Support/Code`   | Settings, key bindings, snippets,       |
+|                                        | window and workspace state, caches,     |
+|                                        | the links to this repo                  |
+| `~/.vscode`                            | Installed extensions                    |
+
+Quit VS Code, move both aside, and the next launch is a clean install:
+
+```bash
+mv ~/Library/Application\ Support/Code ~/Library/Application\ Support/Code.old
+mv ~/.vscode ~/.vscode.old
+```
+
+Run `install.sh` to restore this setup. What is not in this repo stays
+gone: bookmarks, clipboard history, recent folders. Delete the `.old`
+folders when happy, or move them back to undo.
+
+To look at a clean VS Code without touching the real one:
+
+- A throwaway instance with its own folders (delete them afterwards):
+
+  ```bash
+  code --user-data-dir /tmp/vsc-clean --extensions-dir /tmp/vsc-clean-ext
+  ```
+
+- An empty profile: Settings (gear) > Profiles > New Profile > Empty.
+  Stock settings and key bindings, no extensions; switch back to
+  Default at any time.
+
 ## Log
 
 ### 2026-12-15: starting point
