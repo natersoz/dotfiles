@@ -85,5 +85,8 @@
     "plantuml.render": "Local",
     "plantuml.java": "/opt/homebrew/opt/openjdk/bin/java",
     "plantuml.jar": "/opt/homebrew/opt/plantuml/libexec/plantuml.jar",
-    "plantuml.commandArgs": ["-DGRAPHVIZ_DOT=/opt/homebrew/opt/graphviz/bin/dot"]
+    "plantuml.commandArgs": [
+        "-DGRAPHVIZ_DOT=/opt/homebrew/opt/graphviz/bin/dot"
+    ],
+    "makefile.configureOnOpen": true
 }

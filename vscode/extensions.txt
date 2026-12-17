@@ -11,3 +11,7 @@ marus25.cortex-debug
 EdgardMessias.clipboard-manager
 alefragnani.Bookmarks
 jebbs.plantuml
+ms-python.python
+ms-python.vscode-pylance
+ms-python.debugpy
+ms-python.vscode-python-envs

@@ -332,3 +332,22 @@ To look at a clean VS Code without touching the real one:
 - If a badge on the Accounts icon (bottom of the activity bar) still
   shows, right-click the activity bar and untick Accounts. That is
   window state, not a setting, so this repo does not carry it.
+
+### 2026-12-16: Python extensions
+
+- extensions.txt: Python (ms-python.python), Pylance
+  (ms-python.vscode-pylance, completion and type checking), Python
+  Debugger (ms-python.debugpy) and Python Environments
+  (ms-python.vscode-python-envs, picks venvs and interpreters).
+- ms-python.python is listed too: Python Debugger requires it and
+  installed it here as a dependency, and it in turn installed Python
+  Environments. Listing it keeps install.sh's result explicit.
+- No settings changed.
+
+### 2026-12-16: Makefile Tools configures on open
+
+- settings.json: "makefile.configureOnOpen": true, written by VS Code
+  when its Makefile Tools prompt to configure a project was accepted.
+  Makefile Tools then configures a folder with a Makefile when it
+  opens. VS Code also reflowed plantuml.commandArgs onto three lines
+  as it saved; no change in value.
