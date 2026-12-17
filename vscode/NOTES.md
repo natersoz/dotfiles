@@ -351,3 +351,13 @@ To look at a clean VS Code without touching the real one:
   Makefile Tools then configures a folder with a Makefile when it
   opens. VS Code also reflowed plantuml.commandArgs onto three lines
   as it saved; no change in value.
+
+### 2026-12-17: Pylint extension
+
+- extensions.txt: Pylint (ms-python.pylint), which lints Python files
+  as they are opened and saved and lists the findings in Problems.
+- It runs its own bundled pylint (4.0.9 here; pylint.importStrategy
+  defaults to useBundled), so no pip install is needed. To use a
+  project's own pylint instead, set pylint.importStrategy to
+  fromEnvironment.
+- No settings changed.
