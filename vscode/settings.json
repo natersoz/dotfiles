@@ -15,6 +15,9 @@
     "editor.bracketPairColorization.enabled": true,
     "editor.stickyScroll.enabled": true,
     "editor.inlineSuggest.enabled": true,
+    // Find and Replace stop at the end (or start) of the file instead of
+    // wrapping around to the other end.
+    "editor.find.loop": false,
 
     // ---- Files --------------------------------------------------------
     "files.trimTrailingWhitespace": true,

@@ -391,3 +391,19 @@ To look at a clean VS Code without touching the real one:
   Quick Open and other lists are outside the editor text, so they keep
   Ctrl-N/P too.
 - Checked: no extension and no other binding here uses Ctrl-N/P.
+
+### 2026-12-18: Find and Replace do not wrap around
+
+- settings.json: "editor.find.loop": false (VS Code's default is
+  true). In an editor's Find box, Next and Previous match (Enter,
+  Shift-Enter, Cmd-G, Shift-Cmd-G) stop at the last or first match
+  instead of wrapping to the other end of the file. Replace (one at a
+  time) should move on the same way; not checked.
+- Replace All still replaces every match in the file, or in the
+  selection when Find in Selection is on (not checked either).
+- Applies to editors' Find box only; the Search view (Shift-Cmd-F)
+  searches across files and has no wrap.
+- Diff editors' next/previous change (Ctrl-N/P, Opt-F5) still wrap
+  from one end to the other: that is built into the diff editor's
+  goToDiff, and no setting changes it. Only an extension of our own
+  could stop it; not wanted.
