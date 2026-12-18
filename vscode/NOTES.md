@@ -375,3 +375,19 @@ To look at a clean VS Code without touching the real one:
   warning's Don't Show Again button writes). The warning no longer
   shows for any repository, including a real one over git.statusLimit
   (10000 changes); Git features are still limited there.
+
+### 2026-12-18: Ctrl-N/P go to the next/previous change in diffs
+
+- keybindings.json: in a diff editor (textCompareEditorActive, with
+  the cursor in its text), Ctrl-N runs
+  workbench.action.compareEditor.nextChange and Ctrl-P
+  previousChange. VS Code's own keys for these, Opt-F5 and
+  Shift-Opt-F5, still work.
+- Lost in diff editors: Ctrl-N/P as cursor down/up (macOS emacs-style
+  keys). Elsewhere they are unchanged.
+- Kept: while a suggestion, code action or parameter hint list is
+  open, Ctrl-N/P still step through it (the bindings exclude
+  suggestWidgetVisible, codeActionMenuVisible, parameterHintsVisible).
+  Quick Open and other lists are outside the editor text, so they keep
+  Ctrl-N/P too.
+- Checked: no extension and no other binding here uses Ctrl-N/P.

@@ -166,6 +166,22 @@
         "when": "filesExplorerFocus && !inputFocus"
     },
 
+    // In a diff editor, Ctrl-N goes to the next change and Ctrl-P to the
+    // previous one (VS Code's keys: Opt-F5, Shift-Opt-F5). They take
+    // over Ctrl-N/P as cursor down/up in diff editors only; while a
+    // suggestion, code action or parameter hint list is open, Ctrl-N/P
+    // still step through it.
+    {
+        "key": "ctrl+n",
+        "command": "workbench.action.compareEditor.nextChange",
+        "when": "textCompareEditorActive && editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !parameterHintsVisible"
+    },
+    {
+        "key": "ctrl+p",
+        "command": "workbench.action.compareEditor.previousChange",
+        "when": "textCompareEditorActive && editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !parameterHintsVisible"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.
