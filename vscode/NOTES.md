@@ -362,3 +362,16 @@ To look at a clean VS Code without touching the real one:
   project's own pylint instead, set pylint.importStrategy to
   fromEnvironment.
 - No settings changed.
+
+### 2026-12-18: no "too many active changes" warning
+
+- git difftool windows (~/bin/vsdiff.sh, `code --new-window --diff`)
+  showed: The git repository at "/var/folders/.../T/git-blob-XXXX"
+  has too many active changes, only a subset of Git features will be
+  enabled. VS Code's Git extension takes the temp folder git writes
+  the old file version into for a repository with every file
+  changed. Why it sees a repository there was not confirmed.
+- settings.json: "git.ignoreLimitWarning": true (the setting the
+  warning's Don't Show Again button writes). The warning no longer
+  shows for any repository, including a real one over git.statusLimit
+  (10000 changes); Git features are still limited there.

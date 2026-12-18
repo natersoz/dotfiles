@@ -58,6 +58,10 @@
     "git.confirmSync": true,
     "git.enableSmartCommit": false,
     "git.openRepositoryInParentFolders": "always",
+    // No "too many active changes" warning. git difftool windows
+    // (~/bin/vsdiff.sh) open temp files under $TMPDIR, which VS Code
+    // takes for a repository with every file changed.
+    "git.ignoreLimitWarning": true,
 
     // ---- Terminal -----------------------------------------------------
     "terminal.integrated.defaultProfile.osx": "zsh",
