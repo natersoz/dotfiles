@@ -5,12 +5,13 @@ exact diffs; this file has the reasons.
 
 ## Layout
 
-| File              | Purpose                                            |
-|-------------------|----------------------------------------------------|
-| `settings.json`   | User settings, symlinked into VS Code              |
-| `keybindings.json`| Key bindings, symlinked into VS Code               |
-| `extensions.txt`  | Extension ids that install.sh installs if missing  |
-| `install.sh`      | Links the files and installs extensions            |
+| File               | Purpose                                            |
+|--------------------|----------------------------------------------------|
+| `settings.json`    | User settings, symlinked into VS Code              |
+| `keybindings.json` | Key bindings, symlinked into VS Code               |
+| `extensions.txt`   | Extension ids that install.sh installs if missing  |
+| `install.sh`       | Links the files and installs extensions            |
+| `clean_install.sh` | Moves VS Code's folders aside for a clean install  |
 
 VS Code keeps user config in `~/Library/Application Support/Code/User/`.
 Settings edited in the VS Code UI land in the symlinked file, so
