@@ -26,9 +26,12 @@
     "files.eol": "\n",
     "files.associations": {
         "*.ld": "linkerscript",
-        "*.s": "arm",
-        "*.S": "arm"
+        // Arm Assembly Support (arm.armls) provides this language.
+        "*.s": "arm.aarch64-assembly",
+        "*.S": "arm.aarch64-assembly"
     },
+    // ArmLS defaults to 64-bit A64; the nRF52 is 32-bit Arm (Thumb).
+    "armls.defaultArchitecture": "A32",
     // Keep diff noise out of Markdown hard line breaks.
     "[markdown]": {
         "files.trimTrailingWhitespace": false

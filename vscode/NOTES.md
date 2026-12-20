@@ -451,3 +451,22 @@ To look at a clean VS Code without touching the real one:
   out after " */", and leave code lines and one-line /* */ alone.
   The .vsix installed with code --install-extension. Not checked in
   the editor; needs a window reload (or restart) first.
+
+### 2026-12-20: Arm Assembly Support extension
+
+- extensions.txt: arm.armls (Arm Assembly Support 0.16.0, Arm's ArmLS
+  language server: highlighting, hover docs, completion, go to
+  definition, diagnostics). Installed from VS Code's Extensions view;
+  installing there does not change this repo, so it is listed by hand.
+- It provides the language arm.aarch64-assembly for .s and .asm, for
+  A-profile code (armls.defaultArchitecture A64 or A32). The nRF52's
+  Cortex-M4 code is Thumb (gcc_startup_nrf52.s has .syntax unified,
+  .thumb), which it does not name.
+- settings.json mapped *.s and *.S to the language "arm", which no
+  installed extension provides, so .s files opened as plain text and
+  ArmLS never ran on them (that mapping wins over the extension's).
+  Now they map to arm.aarch64-assembly, the extension's language id
+  (it covers A32 too, despite the name), and
+  armls.defaultArchitecture is "A32" instead of A64.
+- Not checked in VS Code. Its diagnostics may flag valid Thumb code;
+  armls.diagnostics.enable turns them off.
