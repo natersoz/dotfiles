@@ -25,6 +25,18 @@ for f in settings.json keybindings.json; do
     echo "linked  $f"
 done
 
+# No macOS Emoji & Symbols palette in VS Code: drop the item macOS adds
+# to its Edit menu, and with it Ctrl-Cmd-Space. Takes effect when VS
+# Code next starts.
+defaults write com.microsoft.VSCode NSDisabledCharacterPaletteMenuItem -bool true
+echo "ok      no Emoji & Symbols menu item"
+
+# Nor from the Globe (Fn) key: set "Press Globe key to" Do Nothing
+# (0; 2 is Show Emoji & Symbols). This one is system-wide, for every
+# app; it takes effect after logging out and in.
+defaults write com.apple.HIToolbox AppleFnUsageType -int 0
+echo "ok      Globe key does nothing"
+
 if [[ "${1:-}" == "--no-extensions" ]]; then
     exit 0
 fi

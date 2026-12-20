@@ -470,3 +470,21 @@ To look at a clean VS Code without touching the real one:
   armls.defaultArchitecture is "A32" instead of A64.
 - Not checked in VS Code. Its diagnostics may flag valid Thumb code;
   armls.diagnostics.enable turns them off.
+
+### 2026-12-20: no emoji picker in VS Code
+
+- VS Code has no emoji picker of its own; the pop-up is macOS's Emoji
+  & Symbols palette. macOS adds it to every app's Edit menu, with the
+  key Ctrl-Cmd-Space.
+- `defaults write com.microsoft.VSCode NSDisabledCharacterPaletteMenuItem
+  -bool true` removes that menu item, and its key, from VS Code only.
+  install.sh now sets it. It takes effect when VS Code next starts.
+- The Fn/Globe key can open the same palette, depending on System
+  Settings > Keyboard > "Press Globe key to" (com.apple.HIToolbox
+  AppleFnUsageType: 0 Do Nothing, 1 Change Input Source, 2 Show Emoji
+  & Symbols, 3 Start Dictation). It was unset here, so the macOS
+  default applied. Now 0, Do Nothing; install.sh sets it too. This is
+  system-wide, for every app, and takes effect after logging out and
+  in (or at once if picked in System Settings).
+- Checked: both defaults read back (1 and 0). Not checked in VS Code
+  or after a new login.
