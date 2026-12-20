@@ -14,6 +14,7 @@ in `vscode/`. macOS only (Apple silicon, zsh, Homebrew in
 | `vscode/extensions.txt`   | Extension ids; install.sh installs missing    |
 | `vscode/install.sh`       | Links the two files, installs extensions      |
 | `vscode/clean_install.sh` | Nat's: moves VS Code's folders aside          |
+| `vscode/comment-continuation/` | Our extension; install.sh builds it |
 | `vscode/NOTES.md`         | Dated log of every change and its reasons     |
 
 - VS Code's user folder is `~/Library/Application Support/Code/User/`;

@@ -298,5 +298,31 @@
         "key": "ctrl+down",
         "command": "cursorPageDownSelect",
         "when": "editorTextFocus && selectionAnchorSet"
+    },
+    {
+        "key": "cmd+/",
+        "command": "editor.action.revealDefinitionAside",
+        "when": "editorHasDefinitionProvider && !isInEmbeddedEditor"
+    },
+    {
+        "key": "f11",
+        "command": "editor.action.revealDeclaration",
+        "when": "editorHasDeclarationProvider && !isInEmbeddedEditor"
+    },
+    // Cmd-. opens the declaration of the symbol under the cursor to the
+    // side. VS Code has no such command, so this copies the editor into
+    // the group on the right (made if missing), then goes to the
+    // declaration there. Takes over Quick Fix (Cmd-.) in editors; Quick
+    // Fix stays on the light bulb and in the Problems view.
+    {
+        "key": "cmd+.",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.action.splitEditorToRightGroup",
+                "editor.action.revealDeclaration"
+            ]
+        },
+        "when": "editorTextFocus && editorHasDeclarationProvider && !isInEmbeddedEditor"
     }
 ]

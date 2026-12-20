@@ -12,6 +12,7 @@ exact diffs; this file has the reasons.
 | `extensions.txt`   | Extension ids that install.sh installs if missing  |
 | `install.sh`       | Links the files and installs extensions            |
 | `clean_install.sh` | Moves VS Code's folders aside for a clean install  |
+| `comment-continuation/` | Our extension: ` * ` on Enter in C comments |
 
 VS Code keeps user config in `~/Library/Application Support/Code/User/`.
 Settings edited in the VS Code UI land in the symlinked file, so
@@ -407,3 +408,46 @@ To look at a clean VS Code without touching the real one:
   from one end to the other: that is built into the diff editor's
   goToDiff, and no setting changes it. Only an extension of our own
   could stop it; not wanted.
+
+### 2026-12-19: Cmd-. opens the declaration to the side
+
+- keybindings.json: Cmd-. runs runCommands with
+  workbench.action.splitEditorToRightGroup, then
+  editor.action.revealDeclaration. The current file is copied into
+  the group on the right (or a new one), and the cursor there jumps
+  to the declaration of the symbol under it.
+- Why two commands: VS Code has no "open declaration to the side".
+  editor.action.openDeclarationToTheSide exists, but it is only an
+  alias of revealDefinitionAside, which goes to the definition.
+- Scope: editorTextFocus && editorHasDeclarationProvider &&
+  !isInEmbeddedEditor.
+- Takes over: Quick Fix (editor.action.quickFix, Cmd-. when text
+  input has focus) in editors, and "change paste/drop type" right
+  after a paste or drop. Cmd-. keeps its other jobs outside editors
+  (terminal and Problems view quick fixes, chat agent picker).
+  Quick Fix stays on the light bulb.
+- Checked: both command ids, runCommands and the context keys exist
+  in the VS Code bundle; no installed extension binds Cmd-.; the file
+  parses. Not checked in VS Code itself.
+
+### 2026-12-20: Enter continues /* */ comments in C and C++
+
+- Cause: Enter inside a /** */ comment did not start the next line
+  with " * ". cpptools adds those Enter rules (its setting
+  C_Cpp.commentContinuationPatterns), but only when its language
+  server runs. settings.json has C_Cpp.intelliSenseEngine "disabled"
+  for clangd, so the rules were never installed. VS Code's built-in
+  C++ rules continue only "//" comments. clangd adds none.
+- Fix: comment-continuation/, a small extension of our own
+  (natersoz.c-comment-continuation). On opening a C or C++ file it
+  sets onEnterRules: cpptools' rules for comments that begin "/*"
+  (covers "/**" too) and continue " * ", plus VS Code's two built-in
+  C++ rules, since setting onEnterRules replaces the built-in list.
+- build.sh zips it into a .vsix (no Node or vsce needed); install.sh
+  builds and installs it when that version is not installed. Bump
+  its version after any change.
+- Checked: the rules, run under VS Code's own Node against sample
+  lines, give " * " after "/**" and after " * text" lines, step back
+  out after " */", and leave code lines and one-line /* */ alone.
+  The .vsix installed with code --install-extension. Not checked in
+  the editor; needs a window reload (or restart) first.

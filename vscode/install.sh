@@ -37,3 +37,17 @@ grep -vE '^\s*(#|$)' "$here/extensions.txt" | while read -r ext; do
         "$code_bin" --install-extension "$ext"
     fi
 done
+
+# Our own extension, not on the Marketplace: build and install it.
+# After changing it, bump the version in its package.json so this
+# reinstalls it.
+own="natersoz.c-comment-continuation"
+version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' \
+    "$here/comment-continuation/package.json")
+if "$code_bin" --list-extensions --show-versions | grep -qixF "$own@$version"; then
+    echo "ok      $own"
+else
+    vsix="${TMPDIR:-/tmp}/c-comment-continuation.vsix"
+    "$here/comment-continuation/build.sh" "$vsix"
+    "$code_bin" --install-extension "$vsix" --force
+fi
