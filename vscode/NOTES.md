@@ -488,3 +488,17 @@ To look at a clean VS Code without touching the real one:
   in (or at once if picked in System Settings).
 - Checked: both defaults read back (1 and 0). Not checked in VS Code
   or after a new login.
+
+### 2026-12-23: Shift-Cmd-F finds the previous match
+
+- keybindings.json: Shift-Cmd-F runs
+  editor.action.previousMatchFindAction (Find Previous) when
+  editorFocus: in an editor's text or its Find box. Shift-Cmd-G, VS
+  Code's own key for it, still works.
+- Takes over Find in Files (workbench.action.findInFiles) while an
+  editor has focus. Elsewhere, such as the Explorer or the terminal,
+  Shift-Cmd-F still searches files. From an editor, use Edit > Find
+  in Files or the Search icon in the activity bar.
+- Checked: the command id exists in the VS Code bundle, no installed
+  extension binds Shift-Cmd-F, and the file parses. Not checked in VS
+  Code itself.

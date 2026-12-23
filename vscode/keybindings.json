@@ -134,6 +134,15 @@
         "when": "editorFocus"
     },
 
+    // Shift-Cmd-F goes to the previous match (Find Previous), as
+    // Shift-Cmd-G does, in an editor or its Find box. Takes over Find
+    // in Files there; elsewhere Shift-Cmd-F still opens it.
+    {
+        "key": "shift+cmd+f",
+        "command": "editor.action.previousMatchFindAction",
+        "when": "editorFocus"
+    },
+
     // In editors, Opt-Cmd-C copies the active file's path relative to
     // the workspace, and Opt-Shift-Cmd-C its absolute path: the reverse
     // of VS Code's keys, since the relative path is the one used most.
