@@ -1,0 +1,111 @@
+[user]
+	name = Nat Ersoz
+	email = natersoz@gmail.com
+
+[core]
+    excludesfile = /Users/natersoz/.gitignore
+    editor = vim
+
+[merge]
+    tool = meld
+
+[mergetool]
+    prompt = false
+
+[diff]
+    tool = vsdiff_sh
+
+[difftool]
+    prompt = false
+
+[mergetool "meld"]
+    cmd = open -W -a meld --args --auto-merge \"$LOCAL\" \"$BASE\" \"$REMOTE\" --output=\"$MERGED\"
+    # cmd = meld \"$LOCAL\" \"$MERGED\" \"$REMOTE\" --output \"$MERGED\"
+    prompt = false
+    trustExitCode = true
+
+[mergetool "opendiff"]
+    cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+    prompt = false
+    trustExitCode = true
+
+[mergetool "vsmerge"]
+    cmd = /Applications/SlickEdit/Contents/MacOS/vsmerge \"$LOCAL\" \"$MERGED\" \"$REMOTE\" \"$MERGED\"
+    prompt = false
+    trustExitCode = true
+
+[difftool "meld"]
+    trustExitCode = true
+    # cmd = open -W -a Meld --args \"$LOCAL\" \"$REMOTE\"
+    cmd = ~/bin/meld_diff.sh \"$LOCAL\" \"$REMOTE\"
+
+[difftool "opendiff"]
+    cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+    prompt = false
+    trustExitCode = true
+
+[difftool "vsdiff_sh"]
+    cmd = ~/bin/vsdiff.sh \"$LOCAL\" \"$REMOTE\"
+    prompt = false
+    trustExitCode = true
+
+[alias]
+    cloner    = clone --recurse-submodules
+    initr     = submodule update --init --recursive
+    updater   = submodule update --recursive
+    co        = checkout
+    st        = status
+    stt       = status
+    chp       = cherry-pick
+    br        = branch
+    pf        = push --force
+    pu        = push --set-upstream origin
+    pfu       = push --force --set-upstream origin
+    dn        = diff --name-only
+    dt        = difftool -y
+    mt        = mergetool -y
+    cwip      = commit --amend --no-edit
+    root      = rev-parse --show-toplevel
+    cnow      = !git commit --amend --date=\"`date`\"
+    rhh       = reset HEAD --hard
+    others    = ls-files --others
+    clean-all = clean -d -x -f
+    logf      = log --pretty=fuller
+    log1      = log --oneline
+    dtc       = !git difftool HEAD -- $(git diff --name-only --diff-filter=U)
+#   logt      = --pretty=format:"%C(green)%h\\ %C(yellow)[%ad]%Cred%d\\ %Creset%s%Cblue\\ [%an]" --decorate --date=relative
+
+#[color]
+#    branch = auto
+#    diff = auto
+#    status = auto
+#[color "branch"]
+#    current = yellow reverse
+#    local = yellow
+#    remote = green
+#[color "diff"]
+#    meta = yellow bold
+#    frag = magenta bold
+#    old = red bold
+#    new = green bold
+#[color "status"]
+#    added = yellow
+#    changed = green
+#    untracked = cyan
+[advice]
+    detachedHead = false
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path =
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[commit]
+	template = /Users/natersoz/.stCommitMsg
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[push]
+	autoSetupRemote = true

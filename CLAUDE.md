@@ -1,9 +1,12 @@
 # dotfiles: notes for Claude
 
 Nat's personal configuration, tracked so each change can be retraced.
-Remote: `git@github.com:natersoz/dotfiles.git`. So far only VS Code,
-in `vscode/`. macOS only (Apple silicon, zsh, Homebrew in
-`/opt/homebrew`).
+Remote: `git@github.com:natersoz/dotfiles.git`. VS Code is in
+`vscode/`; `.zshrc`, `.gitconfig` and `.gdbinit` are in `home/`. macOS
+only (Apple silicon, zsh, Homebrew in `/opt/homebrew`).
+
+The repo is public: never put secrets in it. They go in
+`~/.zshrc.local`, which `.zshrc` loads and which is not tracked.
 
 ## Layout
 
@@ -16,6 +19,8 @@ in `vscode/`. macOS only (Apple silicon, zsh, Homebrew in
 | `vscode/clean_install.sh` | Nat's: moves VS Code's folders aside          |
 | `vscode/comment-continuation/` | Our extension; install.sh builds it |
 | `vscode/NOTES.md`         | Dated log of every change and its reasons     |
+| `home/`                   | `zshrc`, `gitconfig`, `gdbinit`, symlinked as |
+|                           | `~/.<name>` by its install.sh; own NOTES.md   |
 
 - VS Code's user folder is `~/Library/Application Support/Code/User/`;
   `settings.json` and `keybindings.json` there are symlinks into this

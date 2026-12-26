@@ -1,0 +1,268 @@
+# .zshrc
+export ZSH_DISABLE_COMPFIX=true
+export PATH
+
+# Set PATH so it includes user's private bin if it exists
+if [ -d "${HOME}/bin" ] ; then
+  PATH="${HOME}/bin:${PATH}"
+fi
+
+# Set MANPATH so it includes users' private man if it exists
+if [ -d "${HOME}/man" ]; then
+  MANPATH="${HOME}/man:${MANPATH}"
+fi
+
+# Set INFOPATH so it includes users' private info if it exists
+if [ -d "${HOME}/info" ]; then
+  INFOPATH="${HOME}/info:${INFOPATH}"
+fi
+
+var_munge () {
+    eval "value=\"\${$1}\""
+    case ":${value}:" in
+        *:"$2":*)
+            ;;
+        *)
+#           echo "${1}: ${value} ${2}"
+            if [[ "$3" = "after" ]] ; then
+                export ${1}=${value}:$2
+            else
+                export ${1}=$2:${value}
+            fi
+    esac
+}
+
+var_print() {
+    eval "value=\"\${$1}\""
+    echo "${1}=${value}"
+}
+
+# Setting PATH for Python 2.7, 3.8 framework builds
+# var_munge PATH /Library/Frameworks/Python.framework/Versions/2.7/bin   before
+# var_munge PATH /usr/local/opt/gcc/bin                                  before
+# var_munge PATH "/Library/Frameworks/Python.framework/Versions/3.8/bin" before
+
+# export PYENV_ROOT="$HOME/.pyenv"
+
+# var_munge PATH $PYENV_ROOT/bin                                        before
+# var_munge PATH /Applications/miniconda3/bin/conda                     before
+var_munge PATH /opt/gcc-arm-none-eabi/arm-none-eabi/bin                 after
+var_munge PATH /Applications/SEGGER/JLink                               after
+var_munge PATH $(brew --prefix llvm)/bin                                after
+var_munge PATH ~/.local/bin                                             after
+
+# var_munge PATH /usr/local/checker/libexec         after
+# var_munge PATH /usr/local/checker/bin             after
+
+# Load Git completion
+zstyle ':completion:*:*:git:*' script ~/.zsh/git-completion.bash
+fpath=(~/.zsh $fpath)
+
+autoload -Uz compinit && compinit
+
+# Aliases
+# #######
+
+# Some example alias instructions
+# If these are enabled they will be used instead of any instructions
+# they may mask.  For example, alias rm='rm -i' will mask the rm
+# application.  To override the alias instruction use a \ before, ie
+# \rm will call the real rm not the alias.
+
+# Use colors found in /etc/DIR_COLORS
+#if [ -e "${HOME}/.dir_colors" ]; then
+#  eval "`dircolors -b ${HOME}/.dir_colors`"
+#else
+#  eval "`dircolors -b /etc/DIR_COLORS`"
+#fi
+
+# Interactive operation...
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# Default to human readable figures
+alias df='df -h'
+alias du='du -h'
+
+# Misc :)
+# alias less='less -r'          # raw control characters
+# alias whence='type -a'        # where, of a sort
+
+# Some shortcuts for different directory listings
+alias ls='ls -F -G -h'
+alias ll='ls -l'                # long list
+alias la='ls -A'                # all but . and ..
+alias l='ls -CF'                #
+alias grep='grep --color'       # show differences in colour
+
+# Turn spaces into newlines.
+# Good for separating compiler output
+alias sepc="tr ' ' '\n'"
+
+# Remove all non-printable characters from a stream/file.
+alias strip_no_print="tr -cd '\11\12\15\40-\176'"
+
+# Turn colon into newlines.
+# Good for separating paths - echo $PATH |sepp.
+alias sepp="tr ':' '\\n'"
+
+# Show the $PATH with newline separators (both work).
+# alias ppath="echo \$PATH | sed -e 's/:/\'$'\n/g'"
+alias ppath="echo \$PATH | sepp"
+
+alias pp=pushd                  # aliases for pushd, popd
+alias po=popd
+
+alias h='history 1'             # alias for history
+
+# Set the Yukon Design path and other variables
+alias hr='. ~/bin/ham_radio.sh'
+alias ykp='. ~/bin/yk_path'
+alias yka='. ~/bin/yk_build_app'
+alias ykb='. ~/bin/yk_build_bootloader'
+alias ykf='. ~/bin/yk_clang_format'
+alias ykc='. ~/bin/yk_clean'
+alias ykt='. ~/bin/yk_ctest'
+alias ykl='. ~/bin/yk_mount'
+alias ykr='yk_ocd_stop ; yk_ocd_start'
+alias yks='~/impinj/yk_design/scripts/nersoz/saleae/yk_build_saleae_plugins'
+alias rcp='~/bin/yk_git_cp rpi'
+alias rcp2='~/bin/yk_git_cp rpi2'
+alias rcpa="~/bin/yk_git_cp yukon-rpi-87.i4j.io -A"
+alias rcpx="~/bin/yk_git_cp yukon-rpi-87.i4j.io -A"
+alias rcpu="~/bin/yk_git_cp uranus nersoz"
+alias rcpv="~/bin/yk_git_cp venus nersoz"
+alias rcpb="~/bin/yk_git_cp beelink"
+alias rcp3="~/bin/yk_git_cp_ci-03"
+alias rcm1="~/bin/yk_git_cp mac1"
+alias bbc=". ~/bin/set_bullseye_coverage"
+
+# A hack for cleaning up CMake gcda bullshit
+alias gcda="find . -name '*.gcda' -print0 | xargs -0 rm"
+
+# An alias for a clean, verbose cmake build
+alias cvb='rm -rf build; mkdir build; pushd build; cmake ..; VERBOSE=1 make ; popd'
+
+# Set the Skyrocket path and other variables
+alias skp='. ~/bin/skyrocket_path'
+alias skb='. ~/bin/skyrocket_build'
+alias cmaked='cmake -DCMAKE_BUILD_TYPE=Debug -DGENERATE_COVERAGE=On'
+
+# SkyRocket Reader - and maybe other readers
+alias rfr='. ~/bin/rfr_path'
+
+# Set the nRF project and SDK path
+alias nrf='. ~/bin/nrf_path'
+
+# 'Filtered' find. Don't find within build directories or boost
+alias ff="find . \\( -not -iwholename '*/common/boost*' -not -iwholename '*/build*' \\)"
+
+export BOOST_ROOT=/opt/boost_1_66_0
+
+# Build Type aliases
+alias btr='. ~/bin/btr'
+alias btd='. ~/bin/btd'
+
+# SVN specific aliases, environment vars
+alias svno="svn stat |  sed -n 's/^?//p'"
+alias svnm="svn stat |  sed -n 's/^M//p'"
+alias svnc="svn stat |  sed -n 's/^C//p'"
+alias svcommit="svn commit --force-interactive"
+alias sd="svn_diff"
+export SVN_EDITOR=vim
+
+# GIT specific aliases
+alias dt='git difftool -y HEAD --'
+
+# Python pep8 superceeded by pycodestyle
+alias pep8='pycodestyle --max-line-length=88'
+
+# SlickEdit on OSX:
+# alias vs='/Applications/SlickEdit/Contents/MacOS/vs'
+alias vsdiff='~/bin/vsdiff.sh'
+
+# VS Code:
+# alias el="/Applications/Visual\ Studio\ Code.app/Contents/MacOS/Electron"
+alias code="/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin/code"
+alias vs="/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin/code"
+
+# gdb, jlink related
+alias gdb-arm='/opt/gcc-arm-none-eabi/arm-none-eabi/bin/arm-none-eabi-gdb --quiet'
+alias gdx='/opt/gcc-arm-none-eabi/arm-none-eabi/bin/arm-none-eabi-gdb --quiet --command=./gdb-init'
+alias rttc=JLinkRTTClient
+
+# OSX Apps:
+alias calc='/Applications/PCalc.app/Contents/MacOS/PCalc'
+alias vnc='open /System/Library/CoreServices/Applications/Screen\ Sharing.app'
+
+alias build_nrf='python build_c_sdk.py --board-target nrf52 --build-type Debug --toolchain board/nrf52/Toolchain-nrf52-gcc.cmake'
+alias jlink_nrf='make --makefile=board/nrf52/jlink/jlink_rules.mak'
+
+# AA2IL: for using and working on pyKeyer and other SDR projects
+alias aa2il='. ~/bin/aa2il.sh'
+
+# Ignore time machine mounts with looking at disk free space
+alias dff='df |grep -vi timemachine'
+
+# Secrets (GH_TOKEN) and settings for this Mac only. That file is not in
+# the dotfiles repo, which is public.
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Java
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+
+# zsh key bindings:
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey "^[[3;6~" backward-kill-word
+bindkey "^[[3;5~" kill-word
+bindkey "^[[H"    beginning-of-line
+bindkey "^[[F"    end-of-line
+
+# zsh no globbing on scp commands
+alias scp='noglob scp'
+
+# history options
+HISTFILE=~/.zsh_history
+HISTSIZE=10000000
+SAVEHIST=10000000
+setopt APPENDHISTORY             # Preserve history across reboot sessions
+setopt BANG_HIST                 # Treat the '!' character specially during expansion.
+setopt EXTENDED_HISTORY          # Write the history file in the ":start:elapsed;command" format.
+setopt INC_APPEND_HISTORY        # Write to the history file immediately, not when the shell exits.
+setopt SHARE_HISTORY             # Share history between all sessions.
+setopt HIST_EXPIRE_DUPS_FIRST    # Expire duplicate entries first when trimming history.
+setopt HIST_IGNORE_DUPS          # Don't record an entry that was just recorded again.
+setopt HIST_IGNORE_ALL_DUPS      # Delete old recorded entry if new entry is a duplicate.
+setopt HIST_FIND_NO_DUPS         # Do not display a line previously found.
+# setopt HIST_IGNORE_SPACE         # Don't record an entry starting with a space.
+setopt HIST_SAVE_NO_DUPS         # Don't write duplicate entries in the history file.
+setopt HIST_REDUCE_BLANKS        # Remove superfluous blanks before recording entry.
+setopt HIST_VERIFY               # Don't execute immediately upon history expansion.
+setopt HIST_BEEP                 # Beep when accessing nonexistent history.
+
+# Turn off auto-completion beep
+unsetopt LIST_BEEP
+
+# Increase open file limit, orig: 256:
+ulimit -n 10000
+
+# SSH agent
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519-nersoz       # home
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519-impinj       # impinj
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519-impinj-2     # impinj
+
+# Use better word delimiting
+export WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
+
+PS1="[%h][%n@%M %~] "
+
+# eval "$(pyenv init -)"
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+# Avoid Apple development error:
+# ld: warning: dylib (...)) was built for newer macOS version (12.0) than being linked (10.15.6)
+# See https://stackoverflow.com/questions/71112682/ld-warning-dylib-was-built-for-newer-macos-version-11-3-than-being-linked-1
+export MACOSX_DEPLOYMENT_TARGET=$(sw_vers -productVersion)
