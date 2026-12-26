@@ -100,20 +100,24 @@
         "when": "!terminalFocus"
     },
 
-    // Opt-arrows move the cursor to the editor pane in that direction;
-    // nothing happens if there is none. In editors this replaces Move
-    // Line Up/Down (Opt-Up/Down) and word left/right (Opt-Left/Right;
-    // Ctrl-Left/Right still move by word).
+    // Opt-Up/Down go to the previous/next function start, without
+    // wrapping. The commands are from our own extension
+    // (comment-continuation/). In editors this replaces Move Line
+    // Up/Down.
     {
         "key": "alt+up",
-        "command": "workbench.action.focusAboveGroup",
+        "command": "natersoz.previousFunction",
         "when": "editorTextFocus"
     },
     {
         "key": "alt+down",
-        "command": "workbench.action.focusBelowGroup",
+        "command": "natersoz.nextFunction",
         "when": "editorTextFocus"
     },
+
+    // Opt-Left/Right move the cursor to the editor pane on that side;
+    // nothing happens if there is none. In editors this replaces word
+    // left/right (Ctrl-Left/Right still move by word).
     {
         "key": "alt+left",
         "command": "workbench.action.focusLeftGroup",

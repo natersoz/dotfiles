@@ -3,10 +3,16 @@
     "displayName": "C/C++ comment continuation",
     "description": "Enter inside a /* */ comment starts the next line with ' * '.",
     "publisher": "natersoz",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "license": "Apache-2.0",
     "engines": { "vscode": "^1.80.0" },
     "categories": ["Other"],
     "activationEvents": ["onLanguage:c", "onLanguage:cpp"],
+    "contributes": {
+        "commands": [
+            { "command": "natersoz.nextFunction", "title": "Go to Next Function Start" },
+            { "command": "natersoz.previousFunction", "title": "Go to Previous Function Start" }
+        ]
+    },
     "main": "./extension.js"
 }

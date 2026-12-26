@@ -12,7 +12,7 @@ exact diffs; this file has the reasons.
 | `extensions.txt`   | Extension ids that install.sh installs if missing  |
 | `install.sh`       | Links the files and installs extensions            |
 | `clean_install.sh` | Moves VS Code's folders aside for a clean install  |
-| `comment-continuation/` | Our extension: ` * ` on Enter in C comments |
+| `comment-continuation/` | Our extension: ` * ` on Enter in C comments, function jumps |
 
 VS Code keeps user config in `~/Library/Application Support/Code/User/`.
 Settings edited in the VS Code UI land in the symlinked file, so
@@ -520,3 +520,23 @@ To look at a clean VS Code without touching the real one:
 - Checked: both command ids exist in the VS Code bundle, no installed
   extension binds Ctrl-N or Ctrl-P, and the file parses. Not checked
   in VS Code itself.
+
+### 2026-12-25: Opt-Up / Opt-Down go to function starts
+
+- keybindings.json: in editors, Opt-Up goes to the start of the
+  previous function and Opt-Down to the start of the next. From inside
+  a function, Opt-Up goes to its own start first. No wrapping at
+  either end of the file.
+- Neither VS Code nor an installed extension has such a command, so
+  our own extension (comment-continuation/, now 0.0.2) adds two:
+  natersoz.nextFunction and natersoz.previousFunction. They use the
+  language server's symbols (clangd for C and C++), so they do nothing
+  in files that have none. Declarations count when the server lists
+  them as functions.
+- Costs Opt-Up/Down as moves to the editor pane above/below, which now
+  have no key of ours. Opt-Left/Right still move between panes.
+- Checked: under VS Code's own Node, with clangd's symbols for nrf's
+  nordic_ble_gattc_discovery_observable.cc, both commands stop at each
+  of its three functions and stay put at the ends. The .vsix
+  installed, and keybindings.json parses. Not checked in the editor;
+  needs a window reload first.

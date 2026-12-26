@@ -51,7 +51,52 @@ const rules = [
     },
 ];
 
+// Next/previous function start, which VS Code has no command for. The
+// functions come from the language server's document symbols (clangd for
+// C and C++), so this works in any language that has them.
+const functionKinds = new Set([
+    vscode.SymbolKind.Function,
+    vscode.SymbolKind.Method,
+    vscode.SymbolKind.Constructor,
+    vscode.SymbolKind.Operator,
+]);
+
+function functionStarts(symbols) {
+    const starts = [];
+    for (const s of symbols || []) {
+        if (functionKinds.has(s.kind)) {
+            starts.push((s.range || s.location.range).start);
+        }
+        starts.push(...functionStarts(s.children));
+    }
+    return starts;
+}
+
+// Move the cursor to the nearest function start after (or before) it.
+// Past the last (or first) one it stays put: no wrapping.
+async function goToFunction(next) {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+        return;
+    }
+    const symbols = await vscode.commands.executeCommand(
+        "vscode.executeDocumentSymbolProvider", editor.document.uri);
+    const from = editor.selection.active;
+    const starts = functionStarts(symbols)
+        .filter((p) => (next ? p.isAfter(from) : p.isBefore(from)))
+        .sort((a, b) => a.compareTo(b));
+    const target = next ? starts[0] : starts[starts.length - 1];
+    if (target) {
+        editor.selection = new vscode.Selection(target, target);
+        editor.revealRange(new vscode.Range(target, target),
+            vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+    }
+}
+
 function activate(context) {
+    context.subscriptions.push(
+        vscode.commands.registerCommand("natersoz.nextFunction", () => goToFunction(true)),
+        vscode.commands.registerCommand("natersoz.previousFunction", () => goToFunction(false)));
     for (const id of ["c", "cpp"]) {
         context.subscriptions.push(
             vscode.languages.setLanguageConfiguration(id, { onEnterRules: rules }));
