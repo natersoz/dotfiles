@@ -98,5 +98,6 @@
     "plantuml.commandArgs": [
         "-DGRAPHVIZ_DOT=/opt/homebrew/opt/graphviz/bin/dot"
     ],
-    "makefile.configureOnOpen": true
+    "makefile.configureOnOpen": true,
+    "editor.columnSelection": true
 }
