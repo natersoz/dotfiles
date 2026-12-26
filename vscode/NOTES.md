@@ -502,3 +502,21 @@ To look at a clean VS Code without touching the real one:
 - Checked: the command id exists in the VS Code bundle, no installed
   extension binds Shift-Cmd-F, and the file parses. Not checked in VS
   Code itself.
+
+### 2026-12-25: Ctrl-N / Ctrl-P step through errors too
+
+- keybindings.json: outside diff editors, Ctrl-N runs
+  editor.action.marker.nextInFiles and Ctrl-P
+  editor.action.marker.prevInFiles, the same as F8 and Shift-F8. In a
+  diff editor (textCompareEditorActive) they still go to the next and
+  previous change. The two pairs' when clauses cannot both hold.
+- They step through what the Problems panel lists: warnings and infos
+  as well as errors, from clangd and from builds run as a VS Code task
+  with a problem matcher ($gcc). Errors from make typed in a terminal
+  are not listed there.
+- Costs Ctrl-N/P as cursor down/up in all editors; the arrow keys
+  remain. Open suggestion, code action and parameter hint lists still
+  use them.
+- Checked: both command ids exist in the VS Code bundle, no installed
+  extension binds Ctrl-N or Ctrl-P, and the file parses. Not checked
+  in VS Code itself.

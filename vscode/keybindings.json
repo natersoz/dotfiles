@@ -191,6 +191,21 @@
         "when": "textCompareEditorActive && editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !parameterHintsVisible"
     },
 
+    // In any other editor, Ctrl-N goes to the next problem (error,
+    // warning or info) and Ctrl-P to the previous one, moving on to
+    // other files (VS Code's keys: F8, Shift-F8). They take over Ctrl-N/P
+    // as cursor down/up there; open lists keep them, as above.
+    {
+        "key": "ctrl+n",
+        "command": "editor.action.marker.nextInFiles",
+        "when": "!textCompareEditorActive && editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !parameterHintsVisible"
+    },
+    {
+        "key": "ctrl+p",
+        "command": "editor.action.marker.prevInFiles",
+        "when": "!textCompareEditorActive && editorTextFocus && !suggestWidgetVisible && !codeActionMenuVisible && !parameterHintsVisible"
+    },
+
     // Ctrl-Opt-R reverts the active file to what is on disk, without
     // asking and even when it has no unsaved changes. Untitled files are
     // left alone. Not in the terminal, which has its own Ctrl-Opt-R.
