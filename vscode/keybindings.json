@@ -138,6 +138,15 @@
         "when": "editorFocus"
     },
 
+    // Cmd-I asks for a line number and goes there (VS Code's key:
+    // Ctrl-G, which still works). In editors it takes over Trigger
+    // Suggest and suggestion details, both still on Ctrl-Space.
+    {
+        "key": "cmd+i",
+        "command": "workbench.action.gotoLine",
+        "when": "editorTextFocus"
+    },
+
     // Shift-Cmd-F goes to the previous match (Find Previous), as
     // Shift-Cmd-G does, in an editor or its Find box. Takes over Find
     // in Files there; elsewhere Shift-Cmd-F still opens it.

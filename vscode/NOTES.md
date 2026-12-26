@@ -540,3 +540,15 @@ To look at a clean VS Code without touching the real one:
   of its three functions and stay put at the ends. The .vsix
   installed, and keybindings.json parses. Not checked in the editor;
   needs a window reload first.
+
+### 2026-12-25: Cmd-I goes to a line number
+
+- keybindings.json: Cmd-I runs workbench.action.gotoLine when
+  editorTextFocus. Ctrl-G, VS Code's own key for it, still works.
+- Takes over Trigger Suggest and the suggestion list's details toggle,
+  which keep Ctrl-Space, and Inline Chat, which is unused here
+  (chat.disableAIFeatures). The Markdown visual editor's italic is a
+  different editor and is not affected.
+- Checked: the command id exists in the VS Code bundle, no installed
+  extension binds Cmd-I in text editors, and the file parses. Not
+  checked in VS Code itself.
